@@ -1,0 +1,230 @@
+@import "react-big-calendar/lib/css/react-big-calendar.css";
+
+/* ─── Hide default toolbar (we use our own) ────────────────────────────── */
+.rbc-toolbar {
+  display: none;
+}
+
+/* ─── Base container ───────────────────────────────────────────────────── */
+.rbc-calendar {
+  background: transparent;
+  color: #1E1E1C;
+  font-family: inherit;
+}
+
+/* ─── Time slot sizing (match existing HOUR_HEIGHT = 60px) ─────────────── */
+.rbc-timeslot-group {
+  min-height: 60px;
+  border-bottom: 1px solid #E4E2DC;
+}
+
+.rbc-time-slot {
+  border-top: none;
+}
+
+.rbc-time-slot + .rbc-time-slot {
+  border-top: 1px solid #ECEAE544;
+}
+
+/* ─── Time gutter ──────────────────────────────────────────────────────── */
+.rbc-time-gutter .rbc-timeslot-group {
+  border-bottom-color: #E4E2DC;
+}
+
+.rbc-time-gutter .rbc-label {
+  font-size: 10px;
+  color: #6E6C66;
+  padding: 0 8px;
+}
+
+.rbc-time-header-gutter {
+  background: #FAFAF8;
+  border-bottom: 1px solid #E4E2DC;
+}
+
+/* ─── Header row ───────────────────────────────────────────────────────── */
+.rbc-time-header {
+  border-bottom: 1px solid #E4E2DC;
+}
+
+.rbc-time-header-content {
+  border-left: 1px solid #E4E2DC;
+}
+
+.rbc-header {
+  background: #FAFAF8;
+  border-bottom: 1px solid #E4E2DC;
+  border-left: none;
+  padding: 6px 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6E6C66;
+  text-transform: uppercase;
+}
+
+.rbc-header + .rbc-header {
+  border-left: 1px solid #E4E2DC;
+}
+
+/* ─── Today column highlight ───────────────────────────────────────────── */
+.rbc-today {
+  background: rgba(90, 127, 168, 0.06);
+}
+
+.rbc-header.rbc-today {
+  color: #5A7FA8;
+  background: rgba(90, 127, 168, 0.1);
+}
+
+/* ─── Day/time column borders ──────────────────────────────────────────── */
+.rbc-day-slot .rbc-time-slot {
+  border-top-color: #ECEAE544;
+}
+
+.rbc-time-content {
+  border-top: 1px solid #E4E2DC;
+}
+
+.rbc-time-content > * + * > * {
+  border-left: 1px solid #E4E2DC;
+}
+
+/* ─── Current time indicator ───────────────────────────────────────────── */
+.rbc-current-time-indicator {
+  background-color: #A06060;
+  height: 2px;
+}
+
+.rbc-current-time-indicator::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #A06060;
+}
+
+/* ─── Events ───────────────────────────────────────────────────────────── */
+.rbc-event {
+  border: none !important;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  outline: none;
+}
+
+.rbc-event:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(74, 124, 111, 0.4);
+}
+
+.rbc-event-label {
+  display: none;
+}
+
+.rbc-event-content {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+/* ─── All-day events ───────────────────────────────────────────────────── */
+.rbc-allday-cell {
+  background: #FAFAF8;
+}
+
+.rbc-row-segment .rbc-event {
+  border-radius: 4px;
+}
+
+.rbc-show-more {
+  color: #5A7FA8;
+  font-size: 10px;
+  font-weight: 600;
+  background: transparent;
+}
+
+/* ─── Slot selection (click-drag to create event) ──────────────────────── */
+.rbc-slot-selection {
+  background: rgba(90, 127, 168, 0.15);
+  border: 1px solid rgba(90, 127, 168, 0.3);
+  border-radius: 4px;
+  color: #5A7FA8;
+  font-size: 11px;
+  padding: 2px 6px;
+}
+
+/* ─── Day background slots ─────────────────────────────────────────────── */
+.rbc-day-bg {
+  border-left: 1px solid #E4E2DC;
+}
+
+.rbc-day-bg:first-child {
+  border-left: none;
+}
+
+/* ─── Off-range styling ────────────────────────────────────────────────── */
+.rbc-off-range-bg {
+  background: #FAFAF8;
+}
+
+/* ─── Month view (if used) ─────────────────────────────────────────────── */
+.rbc-month-view {
+  border: 1px solid #E4E2DC;
+}
+
+.rbc-month-row {
+  border-bottom: 1px solid #E4E2DC;
+}
+
+.rbc-date-cell {
+  color: #6E6C66;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.rbc-date-cell.rbc-now {
+  color: #5A7FA8;
+  font-weight: 700;
+}
+
+/* ─── Scrollbar styling ────────────────────────────────────────────────── */
+.rbc-time-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rbc-time-content::-webkit-scrollbar-track {
+  background: #FAFAF8;
+}
+
+.rbc-time-content::-webkit-scrollbar-thumb {
+  background: #E4E2DC;
+  border-radius: 3px;
+}
+
+.rbc-time-content::-webkit-scrollbar-thumb:hover {
+  background: #AEABA5;
+}
+
+/* ─── Misc overrides ───────────────────────────────────────────────────── */
+.rbc-time-view {
+  border: none;
+}
+
+.rbc-time-header.rbc-overflowing {
+  border-right: none;
+}
+
+.rbc-time-view .rbc-row {
+  min-height: unset;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-row-body {
+  border: none;
+}
+
+/* Remove inner borders on allday area */
+.rbc-time-header-content .rbc-row.rbc-row-resource {
+  border-bottom: 1px solid #E4E2DC;
+}
